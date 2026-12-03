@@ -1,6 +1,6 @@
 <Project>
   <Target Name="PackageJiZhang" AfterTargets="Build">
-    <Copy SourceFiles="$(OutputPath)runtimes/win-x64/native/e_sqlite3.dll" DestinationFolder="$(OutputPath)" />
+    <Copy SourceFiles="$([MSBuild]::EnsureTrailingSlash($(OutputPath)))runtimes/win-x64/native/e_sqlite3.dll" DestinationFolder="$(OutputPath)" />
     <Copy SourceFiles="$(ProjectDir)../../docs/AI_USAGE.md" DestinationFolder="$(OutputPath)" />
     <Copy SourceFiles="$(ProjectDir)../../LICENSE" DestinationFolder="$(OutputPath)" />
     <DalamudPackager ProjectDir="$(ProjectDir)" OutputPath="$(OutputPath)" AssemblyName="$(AssemblyName)"
